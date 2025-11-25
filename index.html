@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Librería Digital US</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f9;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background-color: #2c3e50;
+      color: #fff;
+      padding: 20px 0;
+      text-align: center;
+    }
+    main {
+      max-width: 800px;
+      margin: 40px auto;
+      background: #fff;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    h1 {
+      text-align: center;
+      color: #2c3e50;
+    }
+    .product, .subscription, .donation {
+      margin: 30px 0;
+      padding: 20px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      text-align: center;
+    }
+    .product h2, .subscription h2, .donation h2 {
+      color: #34495e;
+    }
+    .btn {
+      display: inline-block;
+      margin-top: 15px;
+      padding: 12px 25px;
+      background-color: #e67e22;
+      color: #fff;
+      text-decoration: none;
+      font-weight: bold;
+      border-radius: 5px;
+      transition: background-color 0.3s;
+    }
+    .btn:hover {
+      background-color: #d35400;
+    }
+    footer {
+      text-align: center;
+      margin-top: 50px;
+      padding: 20px 0;
+      background: #2c3e50;
+      color: #fff;
+    }
+    input[type="number"] {
+      padding: 10px;
+      width: 80px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Librería Digital US</h1>
+    <p>Productos, suscripciones y donaciones en un solo clic</p>
+  </header>
+  
+  <main>
+    <!-- Producto único -->
+    <div class="product">
+      <h2>Libro Electrónico</h2>
+      <p>Guía completa sobre productividad personal</p>
+      <p><strong>$5 USD</strong></p>
+      <a href="https://buy.stripe.com/test_6oU14o89obbN2g30hqgjC00" class="btn">Comprar Producto</a>
+    </div>
+
+    <!-- Suscripción -->
+    <div class="subscription">
+      <h2>Suscripción Básica</h2>
+      <p>Acceso mensual a todos nuestros contenidos</p>
+      <p><strong>$5 USD / mes</strong></p>
+      <a href="https://buy.stripe.com/test_6oU14o89obbN2g30hqgjC00" class="btn">Suscribirse</a>
+    </div>
+
+    <!-- Donación -->
+    <div class="donation">
+      <h2>Donaciones</h2>
+      <p>Apoya nuestro proyecto con cualquier monto</p>
+      <form id="donationForm">
+        <input type="number" id="donationAmount" placeholder="Monto USD" min="1">
+        <a id="donationButton" class="btn" href="#">Donar</a>
+      </form>
+    </div>
+  </main>
+
+  <footer>
+    &copy; 2025 Librería Digital US | <a href="https://morochaperez312-ops.github.io/stripe-tienda/" style="color: #f39c12;">Visítanos</a>
+  </footer>
+
+  <script>
+    const donationButton = document.getElementById('donationButton');
+    donationButton.addEventListener('click', function(e){
+      e.preventDefault();
+      const amount = document.getElementById('donationAmount').value;
+      if(amount < 1){
+        alert('Ingresa un monto válido');
+        return;
+      }
+      // Link de Stripe para donaciones (ejemplo)
+      window.location.href = `https://buy.stripe.com/test_6oU14o89obbN2g30hqgjC00?amount=${amount*100}`;
+    });
+  </script>
+</body>
+</html>
